@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Build With Me — Custom AI Systems | Tripp Mehew</title>
+<meta name="description" content="We build fully custom AI systems for coaches, therapists, teachers, spiritual leaders, and business owners. Your brand. Your voice. Your clients. Done for you." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:  #0A0A0A;
+    --dark:   #111111;
+    --card:   #161616;
+    --card2:  #1C1C1C;
+    --border: #2A2A2A;
+    --gold:   #D4A000;
+    --gold2:  #F5C842;
+    --gold-dim: #A07800;
+    --white:  #F5F5F0;
+    --muted:  #888888;
+    --faint:  #444444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .bar {
+    background: var(--gold);
+    color: var(--black);
+    text-align: center;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .bar span { text-decoration: line-through; opacity: 0.55; margin-right: 6px; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .logo span { color: var(--white); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold2); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 90px 20px 70px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(212,160,0,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(212,160,0,0.1);
+    border: 1px solid rgba(212,160,0,0.3);
+    color: var(--gold2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 30px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(54px, 9vw, 104px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold2);
+  }
+  .hero-sub {
+    font-size: clamp(17px, 2vw, 21px);
+    color: var(--muted);
+    max-width: 580px;
+    margin: 20px auto 0;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  /* ── VIDEO SECTION ── */
+  .video-section {
+    padding: 70px 20px;
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+  }
+  .video-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .video-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 36px;
+    line-height: 1;
+  }
+  .video-title em { font-style: normal; color: var(--gold2); }
+
+  /* Video placeholder — replace src with your embed URL */
+  .video-player {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .video-player iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  /* Placeholder shown when no iframe is present */
+  .video-placeholder {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: var(--card);
+  }
+  .play-btn {
+    width: 72px; height: 72px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .play-btn:hover { background: var(--gold2); transform: scale(1.08); }
+  .play-btn svg { width: 28px; height: 28px; fill: var(--black); margin-left: 4px; }
+  .video-placeholder p {
+    font-size: 13px;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0;
+    opacity: 0.4;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 0.95;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: normal; color: var(--gold2); }
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 52px;
+  }
+
+  /* ── THE REALITY ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 52px;
+  }
+  .stat-box {
+    background: var(--card);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px;
+    color: var(--gold2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .reality-statement {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .reality-statement p {
+    font-size: 17px;
+    color: var(--white);
+    line-height: 1.65;
+  }
+  .reality-statement strong { color: var(--gold2); font-weight: 800; }
+
+  /* ── DIFFERENTIATOR ── */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .diff-card {
+    background: var(--card);
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .diff-card.highlight {
+    background: var(--card2);
+    border: 1px solid var(--gold);
+    position: relative;
+  }
+  .diff-card.highlight::before {
+    content: 'YOUR SYSTEM';
+    position: absolute;
+    top: -1px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 3px 12px;
+    border-radius: 0 0 6px 6px;
+  }
+  .diff-source {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--muted);
+  }
+  .diff-card.highlight .diff-source { color: var(--gold2); }
+  .diff-gives {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 10px;
+  }
+  .diff-result {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .diff-card.highlight .diff-result { color: var(--white); }
+
+  /* ── WHO IT'S FOR ── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .audience-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+  .audience-card:hover { border-color: var(--gold); }
+  .audience-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--gold2);
+    margin-bottom: 6px;
+  }
+  .audience-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── WHAT WE BUILD ── */
+  .build-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .build-item {
+    background: var(--card);
+    padding: 22px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .build-item:nth-child(even) { background: var(--card2); }
+  .build-check {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .build-item-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .build-item-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── EXAMPLES ── */
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .example-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 24px 26px;
+    transition: border-color 0.2s;
+  }
+  .example-card:hover { border-color: var(--gold2); }
+  .example-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .example-for {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .example-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── PROCESS ── */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .process-step {
+    background: var(--card);
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .process-step:nth-child(even) { background: var(--card2); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── OFFER / CTA ── */
+  .offer-section {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-section::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,160,0,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .offer-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .offer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px 52px;
+    margin: 40px 0;
+    text-align: left;
+  }
+  .offer-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold2);
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+  .offer-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .offer-includes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .offer-includes li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .offer-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+  .price-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .price-old {
+    font-size: 22px;
+    color: var(--faint);
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .price-new {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold2);
+    line-height: 1;
+  }
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* ── BUTTON ── */
+  .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 800;
+    font-size: 16px;
+    padding: 18px 44px;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-sub {
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 36px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--faint);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 16px 20px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: 1fr 1fr; }
+    .examples-grid { grid-template-columns: 1fr; }
+    .offer-card { padding: 32px 24px; }
+  }
+  @media (max-width: 480px) {
+    .audience-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TRIPP <span>MEHEW</span></div>
+  <a href="#book" class="nav-cta">BOOK A CALL →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Done For You · Custom AI Systems</div>
+  <h1>We Build<br><em>Custom AI</em><br>Systems.</h1>
+  <p class="hero-sub">For coaches, therapists, teachers, spiritual leaders, and business owners who want a fully branded AI system — without building a single thing.</p>
+</div>
+
+<!-- VIDEO SECTION -->
+<div class="video-section">
+  <div class="video-wrap">
+    <div class="section-label">Watch</div>
+    <div class="video-title">What We <em>Actually Build</em></div>
+
+    <div class="video-player">
+      <!--
+        REPLACE THIS COMMENT WITH YOUR VIDEO EMBED.
+        YouTube: <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        Vimeo:   <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        Loom:    <iframe src="https://www.loom.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+      -->
+      <div class="video-placeholder">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <p>[ Insert Your Video Here ]</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- THE REALITY -->
+<section>
+  <div class="section-label">The Opportunity</div>
+  <div class="section-title">Your Clients Are Already<br><em>Inside AI</em> Every Day.</div>
+  <p class="section-sub">And when they're there, there's nothing from you waiting for them.</p>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">1B+</div>
+      <div class="stat-label">Active AI users monthly</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">2.5B</div>
+      <div class="stat-label">Daily prompts processed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">40min</div>
+      <div class="stat-label">Average daily time in AI</div>
+    </div>
+  </div>
+
+  <div class="reality-statement">
+    <p>Of everything you've built — the courses, the membership, the emails — <strong>do you have anything that actually lives inside AI?</strong> Something branded to you, inside the tool your clients are already using every single day?</p>
+  </div>
+  <div class="reality-statement">
+    <p>Your clients are in AI every day. When they get there, they're getting <strong>generic answers from generic AI.</strong> Not your methodology. Not your voice. Not your framework. Someone else's.</p>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- THE DIFFERENTIATOR -->
+<section>
+  <div class="section-label">The Difference</div>
+  <div class="section-title">Not Chatbots.<br><em>Not Prompts.</em><br>Your System.</div>
+  <p class="section-sub">There's a massive gap between what people find when they search — and what you can put in front of them.</p>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-source">Google</div>
+      <div class="diff-gives">Gives them</div>
+      <div class="diff-result">The entire internet. Millions of answers. None of them yours. None of them personalized. None of them consistent.</div>
+    </div>
+    <div class="diff-card highlight">
+      <div class="diff-source">Your AI</div>
+      <div class="diff-gives">Gives them</div>
+      <div class="diff-result">You. Your methodology. Your voice. Your frameworks. Personalized to them specifically. Available every single day. Selling while you sleep.</div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-source">ChatGPT</div>
+      <div class="diff-gives">Gives them</div>
+      <div class="diff-result">A generic answer from a generic model. No context. No continuity. No connection to what you teach or who you are.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <div class="section-label">Who This Is For</div>
+  <div class="section-title">You Have the Expertise.<br><em>We Build</em> the System.</div>
+  <p class="section-sub">If you have a methodology and an audience, we have everything else.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="audience-title">Coaches</div>
+      <div class="audience-sub">Life · Business · Health · Executive · Performance</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-title">Therapists</div>
+      <div class="audience-sub">Mental health · Counselors · Wellness practitioners</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-title">Faith Leaders</div>
+      <div class="audience-sub">Pastors · Spiritual directors · Community leaders</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-title">Teachers</div>
+      <div class="audience-sub">Educators · Tutors · Course creators · Trainers</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-title">Team Leaders</div>
+      <div class="audience-sub">Corporate trainers · HR professionals · Managers</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-title">Entrepreneurs</div>
+      <div class="audience-sub">Anyone with a methodology and an audience to serve</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- WHAT WE BUILD -->
+<section>
+  <div class="section-label">What's Included</div>
+  <div class="section-title">Everything.<br><em>Done For You.</em></div>
+  <p class="section-sub">You bring the vision. We handle everything else.</p>
+
+  <div class="build-list">
+    <div class="build-item">
+      <div class="build-check">✓</div>
+      <div>
+        <div class="build-item-title">Fully Custom AI System</div>
+        <div class="build-item-sub">Built from the ground up around your methodology, your audience, and your brand. Not a template. Not a plugin.</div>
+      </div>
+    </div>
+    <div class="build-item">
+      <div class="build-check">✓</div>
+      <div>
+        <div class="build-item-title">Your Content & Methodology Integrated</div>
+        <div class="build-item-sub">Everything you know, teach, and have built — loaded into the system and delivered in your voice.</div>
+      </div>
+    </div>
+    <div class="build-item">
+      <div class="build-check">✓</div>
+      <div>
+        <div class="build-item-title">Commands, Triggers & Navigation</div>
+        <div class="build-item-sub">Your clients know exactly what to type to get what they need. Seamless experience every time.</div>
+      </div>
+    </div>
+    <div class="build-item">
+      <div class="build-check">✓</div>
+      <div>
+        <div class="build-item-title">In-System Advertising & Upsell Structure</div>
+        <div class="build-item-sub">Your other offers promoted automatically inside every conversation. Revenue on autopilot.</div>
+      </div>
+    </div>
+    <div class="build-item">
+      <div class="build-check">✓</div>
+      <div>
+        <div class="build-item-title">Complete Build — Ready to Hand to Clients</div>
+        <div class="build-item-sub">Fully tested. Your name on it. Your brand inside it. 5–7 days from intake to delivery.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- REAL EXAMPLES -->
+<section>
+  <div class="section-label">Real Builds</div>
+  <div class="section-title">Systems Running<br><em>Right Now.</em></div>
+  <p class="section-sub">Every system below is live. Real clients. Real usage. Every single day.</p>
+
+  <div class="examples-grid">
+    <div class="example-card">
+      <div class="example-name">The Mindset Project</div>
+      <div class="example-for">Personal Development</div>
+      <div class="example-desc">Daily practice, scoring, journaling, and mindset education. 365-day curriculum built in.</div>
+    </div>
+    <div class="example-card">
+      <div class="example-name">The Bible Project</div>
+      <div class="example-for">Faith Communities</div>
+      <div class="example-desc">Daily devotionals across the full NIV Bible with reflection and journaling.</div>
+    </div>
+    <div class="example-card">
+      <div class="example-name">Stay Sober</div>
+      <div class="example-for">Recovery Support</div>
+      <div class="example-desc">Crisis protocol, streak tracking, sponsor mode, trigger mapping — available 24/7.</div>
+    </div>
+    <div class="example-card">
+      <div class="example-name">Escape Narcissist</div>
+      <div class="example-for">Therapy & Healing</div>
+      <div class="example-desc">Phase-aware recovery system with crisis support and behavioral pattern recognition.</div>
+    </div>
+    <div class="example-card">
+      <div class="example-name">The Numerology Project</div>
+      <div class="example-for">Spiritual Coaching</div>
+      <div class="example-desc">350-question library, personal year cycles, full chart generation.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- THE PROCESS -->
+<section>
+  <div class="section-label">How It Works</div>
+  <div class="section-title">Done For You.<br><em>Start to Finish.</em></div>
+  <p class="section-sub">Four steps. Five to seven days. A complete AI system with your name on it.</p>
+
+  <div class="process-list">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">You bring the vision</div>
+        <div class="step-desc">Your methodology, your audience, your goals. One conversation is all we need to get started.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">We build the system</div>
+        <div class="step-desc">Custom instructions, content integration, commands, triggers, offer architecture, and in-system advertising. All built for you.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">You receive it complete</div>
+        <div class="step-desc">Fully tested. Ready to hand to your clients. Your name on it. Your brand inside every response.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-title">It runs every day</div>
+        <div class="step-desc">24/7. Without you in the room. Delivering your content, coaching your clients, selling your offers, and building your brand — automatically.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER / CTA -->
+<div class="offer-section" id="book">
+  <div class="offer-inner">
+    <div class="section-label">Build With Me</div>
+    <div class="section-title" style="text-align:center;">Let's Build <em>Yours.</em></div>
+    <p class="section-sub">Book a call. We'll talk about your business, your audience, and what we'd build. No pressure. If it's the right fit, we get started.</p>
+
+    <div class="offer-card">
+      <h3>Every Build Includes:</h3>
+      <ul class="offer-includes">
+        <li>Fully custom AI system — built around your methodology</li>
+        <li>Your content & voice integrated throughout</li>
+        <li>Commands, triggers & client navigation</li>
+        <li>In-system advertising & upsell architecture</li>
+        <li>Complete delivery — ready to hand to clients</li>
+        <li>5–7 day build time from intake to delivery</li>
+      </ul>
+
+      <a href="https://trippmehew.store" class="btn">BOOK YOUR BUILD CALL →</a>
+      <div class="btn-sub">30–40 minute consultative call · No pressure · Decision maker must be present</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Tripp Mehew · <a href="https://trippmehew.store">trippmehew.store</a> · Ancient AI Studios</p>
+  <p style="margin-top:8px;">Custom AI systems built for coaches, therapists, teachers, and business owners.</p>
+</footer>
+
+</body>
+</html>
